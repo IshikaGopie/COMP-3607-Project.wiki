@@ -15,7 +15,7 @@ As a general rule of thumb, the strategy design pattern defines a family of algo
 **PdfCollection.java**
 
 ```java
-public class PdfCollection implements fileCollectionInterface{
+public class PdfCollection implements FileCollectionInterface{
     /** 
      * Returns all PDF files present within a directory.
      * @param path The folder-path of the directory.
@@ -34,7 +34,7 @@ public class PdfCollection implements fileCollectionInterface{
 **CsvCollection.java**
 
 ```java
-public class CsvCollection implements fileCollectionInterface{
+public class CsvCollection implements FileCollectionInterface{
     /**
      * @param path The folder-path of the directory.
      * @return {@link Collection}<{@link File}>: A collection of all CSV files.
@@ -52,7 +52,7 @@ public class CsvCollection implements fileCollectionInterface{
 **ZipCollection.java**
 
 ```java
-public class ZipCollection implements fileCollectionInterface{
+public class ZipCollection implements FileCollectionInterface{
     /** 
      * Returns all ZIP folders present within a directory.
      * @param path The folder-path of the directory.
@@ -68,7 +68,7 @@ public class ZipCollection implements fileCollectionInterface{
 }
 ```
 
-Our supertype or strategy interface defines each of the operations our concrete strategies must do, that is, getFiles().
+Our supertype or strategy interface defines each of the operations our concrete strategies must do, that is, '''getFiles'''.
 
 **FileCollectionInterface.java**
 
@@ -81,4 +81,77 @@ public interface FileCollectionInterface{
     public Collection<File> getFiles(String path);
 }
 ```
+
+The context class should therefore contain a field to enable referencing each one of the concrete strategies. The context class then executes this strategy, delegating the work to a linked strategy object instead of executing it on its own.
+
+**FileCollectionInterface.java**
+
+```java
+public class FileGetter implements FileGetterInterface{
+    /**
+     * The file-collection to be created. See {@link csvCollection}, {@link pdfCollection} and {@link zipCollection}.
+     */
+    private FileCollectionInterface fileCollectionStrategy;
+
+    /**
+     * @param fileCollectionStrategy See {@link #fileCollectionStrategy}.
+     */
+    public fileGetter(fileCollectionInterface fileCollectionStrategy){
+        this.fileCollectionStrategy = fileCollectionStrategy;
+    } 
+
+    
+    /** 
+     * Creates and returns a collection of files based on the 'fileCollectionStrategy' received. See {@link #fileCollectionStrategy}.
+     * @param path The folder-path of the files being requested.
+     * @return {@link Collection}<{@link File}>: The collection of files.
+     */
+    public Collection<File> getFiles(String path) {
+        Collection<File> files  = fileCollectionStrategy.getFiles(path);
+
+        return files;
+    }
+
+    
+    /** 
+     * Changes the 'fileCollectionStrategy' being requested.
+     * @param fileCollectionStrategy See {@link #fileCollectionStrategy}.
+     */
+    public void changeFileCollectionStrategy(fileCollectionInterface fileCollectionStrategy){
+        this.fileCollectionStrategy = fileCollectionStrategy;
+    }
+}
+```
+
+In the above code snippet, the client can return a files of certain type by simple defining the 'fileCollectionStrategy' he/she wants to use via the '''FileGetter''' constructor. The client also has the ability to change the file type he/she wants retrieved by using the method '''changeFileCollectionStrategy'''.
+
+Therefore, the client has full control of he/she can receive.
+
+**FileFixer.java**
+
+```java
+public class FileFixer {
+    public static void main(String[] args) {
+
+        Collection<File> zipFiles;
+        fileGetterInterface fileGetter = new fileGetter(new zipCollection());
+        zipFiles = fileGetter.getFiles("filesToRename");
+
+
+        Collection<File> pdfFiles;
+        fileGetter.changeFileCollectionStrategy(new pdfCollection());
+        pdfFiles = fileGetter.getFiles("filesToRename");
+
+
+        Collection<File> csvFiles;
+        fileGetter.changeFileCollectionStrategy(new csvCollection());
+        csvFiles = fileGetter.getFiles("filesToRename");
+
+    }
+}
+```
+
+In the above snippet, the client decides to obtain all ZIP files within the directory 'filesToRename' first. The client defines the concrete strategy to be used and the fileGetter retrieves all ZIP files present within the directory. The client then decides to change the concrete strategy to return all PDF files in the directory using the method provided by the context class. This is subsequently repeated to retrieve all CSV files in the directory as well.
+
+The Strategy Design Pattern therefore 
 
