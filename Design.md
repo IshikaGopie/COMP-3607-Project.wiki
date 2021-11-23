@@ -155,3 +155,11 @@ In the above snippet, the client decides to obtain all ZIP files within the dire
 
 The Strategy Design Pattern therefore provides flexibilty as it allows the clients to switch between different algorithms (strategies) at runtime using polymorphism. The source code is also cleaner as result, since the Strategy Design Pattern reduces conditional-infested code, as algorithms are separated into classes.
 
+***
+
+### The Facade Design Pattern
+
+The main purpose of the facade design pattern is to provide a simplified and convenient interface to a complex subsystem. It hides the complex operations of a system and allows users to access said system via easy-to-use methods.
+
+
+
