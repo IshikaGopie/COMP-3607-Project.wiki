@@ -159,7 +159,85 @@ The Strategy Design Pattern therefore provides flexibilty as it allows the clien
 
 ### The Facade Design Pattern
 
-The main purpose of the facade design pattern is to provide a simplified and convenient interface to a complex subsystem. It hides the complex operations of a system and allows users to access said system via easy-to-use methods.
+The main purpose of the facade design pattern is to provide a simplified and convenient interface to a complex subsystem. It hides the complex operations of a system and allows users to access said system via easy-to-use methods. Our FileFixer application implements the Facade Design Pattern by encapsulating objects and object methods into a singular class with 3 distinct methods that can be used by the client.
+
+****FixingProcedureFacade.java****
+
+'''java
+public class FixingProcedureFacade implements FixingProcedureFacadeInterface{
+
+    private directoryHandlerInterface directoryHandler;
+    private zipCollectionHandlerInterface zipCollectionHandler;
+    private csvCollectionHandlerInterface csvCollectionHandler;
+    private csvHandlerInterface csvHandler;
+    private pdfHandlerInterface pdfHandler;
+    /**
+     * The List containing student information.
+     */
+    private List<student> student_info;
+    private missingStudentsInterface missingStudents;
+    /**
+     * The folder-path where renamed files should be placed.
+     */
+    private String directory;
+
+    /**
+     * Initializes all class instances needed for the renaming of PDF files as well as the creation of a missing students text file.
+     * @param directory See {@link #directory}.
+     */
+    fixingProcedureFacade(String directory){
+        directoryHandler = new directoryHandler();
+        zipCollectionHandler = new zipCollectionHandler();
+        csvCollectionHandler = new csvCollectionHandler();
+        csvHandler = new csvHandler();
+        pdfHandler = new pdfHandler();
+        missingStudents = new missingStudents();
+        
+        this.directory = directory;
+    }
+
+    /** 
+     * Loads and stores all CSV student information in a List.
+     * @param csvPath The file-path of the CSV.
+     */
+    private void loadStudents(String csvPath){
+        csvHandler.loadStudentInfo(csvPath);
+        student_info = csvHandler.getStudentInfo();
+    }
+
+    /** 
+     * Extracts files from ZIP folder. The collection parameter should only contain 1 ZIP folder. See {@link zipCollectionHandler}.
+     * @param zipFiles A collection of ZIP folders. 
+     */
+    public void extractFiles(Collection<File> zipFiles){
+        String zipPath = zipCollectionHandler.zipCheck(zipFiles);
+        if(zipPath != null){
+            File zipFile=new File(zipPath);
+            zipFolderInterface zipFolder=new zipFolder();
+            zipFolder.extractZip(zipFile);
+        }
+    }
+    
+    /**
+     * @param pdfFiles A collection of all PDF files to be renamed.
+     * @param csvFiles A collection of CSV files to be parsed. See {@link csvCollectionHandler#getLastModified(Collection<File> files)}.
+     */
+    public void renameAndMovePdfs(Collection<File> pdfFiles, Collection<File> csvFiles){
+        directoryHandler.newDirectory(directory);
+        String csvPath = csvCollectionHandler.getLastModified(csvFiles);
+        System.out.println(csvPath);
+        loadStudents(csvPath);
+        for(File pdf: pdfFiles){
+            pdfHandler.manipulatePdf(pdf, student_info, directory);
+        }
+    }
+ 
+    public void storeMissingStudents(){
+        missingStudents.addMissingStudents(student_info);
+        missingStudents.storeMissingStudents();
+    }
+}
+'''
 
 
 
