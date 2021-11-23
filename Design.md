@@ -163,7 +163,8 @@ The main purpose of the facade design pattern is to provide a simplified and con
 
 ****FixingProcedureFacade.java****
 
-'''java
+```java
+
 public class FixingProcedureFacade implements FixingProcedureFacadeInterface{
 
     private directoryHandlerInterface directoryHandler;
@@ -196,7 +197,12 @@ public class FixingProcedureFacade implements FixingProcedureFacadeInterface{
         this.directory = directory;
     }
 
-    /** 
+```
+
+In the first code snippet, all classes useful to the file-fixing procedure are declared and then initialized by the constructor. The facade class encapsulates 6 other classes for use.
+
+```java
+/** 
      * Loads and stores all CSV student information in a List.
      * @param csvPath The file-path of the CSV.
      */
@@ -236,8 +242,7 @@ public class FixingProcedureFacade implements FixingProcedureFacadeInterface{
         missingStudents.addMissingStudents(student_info);
         missingStudents.storeMissingStudents();
     }
-}
-'''
+```
 
-
+In our second code snippet, we utilize all six objects and their methods to produce three distinct methods for use by the client. The extractFiles method utilizes the 'zipCollectionHandler' and 'zipFolder' objects, as well as an external 'File' object. The 'renameAndMovePdfs' method utilizes the 'directoryHandler', 'csvCollectionHandler' and 'pdfHandler' objects, as well as the 'csvHandler' object from the private 'loadStudents' method. Lastly, the 'storeMissingStudents' method utilizes the 'missingStudents' object. This, by definition, is a facade. We’re simplifying the process of extracting, renaming PDF files and storing missing students to three methods instead of eight.
 
