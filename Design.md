@@ -5,3 +5,80 @@ The design of the FileFixer application tries its best to conform to the SOLID d
 
 ## Design Patterns
 Two design patterns were implemented during the development of the FileFixer application.
+
+1. The Strategy Design Pattern
+2. The Facade Design Pattern
+
+### The Strategy Design Pattern
+As a general rule of thumb, the strategy design pattern defines a family of algorithms, encapsulates each one, and makes them interchangeable at runtime. Our implementation of the Strategy Design Pattern attempts to do this by handling the retrieval of multiple file types. As of now, the FileFixer application handles three file types: PDF, CSV and ZIP files. These are our three concrete strategies:
+
+**PdfCollection.java**
+
+```java
+public class PdfCollection implements fileCollectionInterface{
+    /** 
+     * Returns all PDF files present within a directory.
+     * @param path The folder-path of the directory.
+     * @return {@link Collection}<{@link File}>: A collection of all PDF files.
+     */
+    @Override
+    public Collection<File> getFiles(String path) {
+        File dir = new File(path);
+		String[] extension = new String[] { "pdf" };
+	    Collection<File> pdfFiles = FileUtils.listFiles(dir, extension, false);
+        return pdfFiles;
+    }
+}
+```
+
+**CsvCollection.java**
+
+```java
+public class CsvCollection implements fileCollectionInterface{
+    /**
+     * @param path The folder-path of the directory.
+     * @return {@link Collection}<{@link File}>: A collection of all CSV files.
+     */
+    @Override
+    public Collection<File> getFiles(String path) {
+        File dir = new File(path);
+		String[] extension = new String[] { "csv" };
+	    Collection<File> csvFiles = FileUtils.listFiles(dir, extension, false);
+        return csvFiles;
+    }
+}
+```
+
+**ZipCollection.java**
+
+```java
+public class ZipCollection implements fileCollectionInterface{
+    /** 
+     * Returns all ZIP folders present within a directory.
+     * @param path The folder-path of the directory.
+     * @return {@link Collection}<{@link File}>: A collection of all ZIP files.
+     */
+    @Override
+    public Collection<File> getFiles(String path) {
+        File dir = new File(path);
+		String[] extension = new String[] { "zip" };
+	    Collection<File> zipFiles = FileUtils.listFiles(dir, extension, false);
+        return zipFiles;
+    }
+}
+```
+
+Our supertype or strategy interface defines each of the operations our concrete strategies must do, that is, getFiles().
+
+**FileCollectionInterface.java**
+
+```java
+public interface FileCollectionInterface{
+    /**
+     * @param path The folder-path of the directory.
+     * @return {@link Collection}<{@link File}>: A collection of all files.
+     */
+    public Collection<File> getFiles(String path);
+}
+```
+
