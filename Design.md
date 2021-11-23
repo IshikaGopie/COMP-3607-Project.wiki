@@ -153,5 +153,5 @@ public class FileFixer {
 
 In the above snippet, the client decides to obtain all ZIP files within the directory 'filesToRename' first. The client defines the concrete strategy to be used and the fileGetter retrieves all ZIP files present within the directory. The client then decides to change the concrete strategy to return all PDF files in the directory using the method provided by the context class. This is subsequently repeated to retrieve all CSV files in the directory as well.
 
-The Strategy Design Pattern therefore 
+The Strategy Design Pattern therefore provides flexibilty as it allows the clients to switch between different algorithms (strategies) at runtime using polymorphism. The source code is also cleaner as result, since the Strategy Design Pattern reduces conditional-infested code, as algorithms are separated into classes.
 
