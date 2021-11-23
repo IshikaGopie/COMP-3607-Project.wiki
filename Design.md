@@ -159,7 +159,7 @@ The Strategy Design Pattern therefore provides flexibilty as it allows the clien
 
 ### The Facade Design Pattern
 
-The main purpose of the facade design pattern is to provide a simplified and convenient interface to a complex subsystem. It hides the complex operations of a system and allows users to access said system via easy-to-use methods. Our FileFixer application implements the Facade Design Pattern by encapsulating objects and object methods into a singular class with 3 distinct methods that can be used by the client.
+The main purpose and advantage of the facade design pattern is to provide a simplified and convenient interface to a complex subsystem. It hides the complex operations of a system and allows users to access said system via easy-to-use methods. Our FileFixer application implements the Facade Design Pattern by encapsulating objects and object methods into a singular class with three distinct methods that can be used by the client.
 
 ****FixingProcedureFacade.java****
 
@@ -199,7 +199,7 @@ public class FixingProcedureFacade implements FixingProcedureFacadeInterface{
 
 ```
 
-In the first code snippet, all classes useful to the file-fixing procedure are declared and then initialized by the constructor. The facade class encapsulates 6 other classes for use.
+In the first code snippet, all classes useful to the file-fixing procedure are declared and then initialized by the constructor. The facade class encapsulates six other classes for use.
 
 ```java
 /** 
@@ -245,4 +245,3 @@ In the first code snippet, all classes useful to the file-fixing procedure are d
 ```
 
 In our second code snippet, we utilize all six objects and their methods to produce three distinct methods for use by the client. The extractFiles method utilizes the 'zipCollectionHandler' and 'zipFolder' objects, as well as an external 'File' object. The 'renameAndMovePdfs' method utilizes the 'directoryHandler', 'csvCollectionHandler' and 'pdfHandler' objects, as well as the 'csvHandler' object from the private 'loadStudents' method. Lastly, the 'storeMissingStudents' method utilizes the 'missingStudents' object. This, by definition, is a facade. We’re simplifying the process of extracting, renaming PDF files and storing missing students to three methods instead of eight.
-
