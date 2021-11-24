@@ -52,7 +52,33 @@ The renaming files to following naming convention.
 Use of SOLID design principles.
 At least two design patterns used.
 
-##  Use Cases  
+##  Use Cases
+ID: 001
+
+Name: The finding, Renaming, and relocation of files. 
+
+Description: Files are located, identified, and renamed. 
+
+Actors: Lecturer, Student
+
+Preconditions: PDF and CSVs files or a ZIP folder to be placed in the 'filesToRename' directory. 
+
+Primary Scenario:
+1. If a ZIP folder is found, the ZIP folder is located and unzipped. The PDF and CSV files are then retrieved.
+2. Student information is identified and extracted from the CSV file. 
+3. The file is then renamed following the naming convention using the extracted student information. 
+
+
+Alternative Scenario:
+1a. The pdf files cannot be found.
+1b. The CSV files cannot be found.
+3a. Some files are renamed incorrectly.
+3b. Not renaming files of students present in the CSV file.
+
+Priority: High
+
+
+  
  
 ## Target Students
  The target students would-be student who submits assignments through myElearning. 
