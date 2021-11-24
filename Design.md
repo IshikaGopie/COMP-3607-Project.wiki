@@ -130,6 +130,10 @@ The Strategy Design Pattern therefore provides flexibilty as it allows the clien
 
 ***
 
+**Strategy Design Pattern located in Class Diagram:**
+
+<a href="https://ibb.co/HTRD6CD"><img src="https://i.ibb.co/gZQMNdM/strategy-classdiagram.png" alt="strategy-classdiagram" border="0"></a>
+
 ### The Facade Design Pattern
 
 The main purpose and advantage of the facade design pattern is to provide a simplified and convenient interface to a complex subsystem. It hides the complex operations of a system and allows users to access said system via easy-to-use methods. Our FileFixer application implements the Facade Design Pattern by encapsulating objects and object methods into a singular class with three distinct methods that can be used by the client.
