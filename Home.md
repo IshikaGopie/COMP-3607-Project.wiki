@@ -65,20 +65,73 @@ Preconditions: PDF and CSVs files or a ZIP folder to be placed in the 'filesToRe
 
 Primary Scenario:
 1. If a ZIP folder is found, the ZIP folder is located and unzipped. The PDF and CSV files are then retrieved.
+
 2. Student information is identified and extracted from the CSV file. 
+
 3. The file is then renamed following the naming convention using the extracted student information. 
 
 
 Alternative Scenario:
 1a. The pdf files cannot be found.
+
 1b. The CSV files cannot be found.
+
 3a. Some files are renamed incorrectly.
+
 3b. Not renaming files of students present in the CSV file.
 
 Priority: High
 
+***
 
-  
- 
+ID: 002
+
+Name: Confirming missing student submissions.
+
+Description: A list of missing students are compiled based on missing PDF file submissions.
+
+Actors: Lecturer
+
+Preconditions: Student information extracted from the CSV. 
+
+Primary Scenario:
+1. The status of whether a student's submission file is missing is determined.
+
+2. If a student's submission is missing, the student is added to a list. 
+
+3. The complete list is then written to a text file within the 'filesToRename' directory. 
+
+Alternative Scenario:
+
+1a. Wrong status of a student file is given.
+
+3a. File not being output to the directory.
+
+Priority: Medium
+
+***
+ID: 003
+
+Name: The storing of student information.
+
+Description: Student information is stored in a list.
+
+Actors: Lecturer
+
+Preconditions: Student information must be located in a CSV file. 
+
+Primary Scenario:
+
+1. The CSV file is located.
+
+2. The participant ID, name, and student ID is extracted and placed in the Student class 
+
+Alternative Scenario:
+
+1a.  CSV can’t be located 
+
+Priority: High
+
+
 ## Target Students
  The target students would-be student who submits assignments through myElearning. 
