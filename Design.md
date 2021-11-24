@@ -1,5 +1,9 @@
 # Design
 
+## Javadoc
+
+The javadoc is located in the 'doc' folder in the project's repository.
+
 ## Class Diagram
 
 <a href="https://ibb.co/RpP2TF4"><img src="https://i.ibb.co/Lz6SdFh/filefixer-classdiagram.png" alt="filefixer-classdiagram" border="0"></a>
