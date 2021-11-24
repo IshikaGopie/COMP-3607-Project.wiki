@@ -50,7 +50,7 @@ To create a program which accepts CSV (comma separated values) and a collection 
 
 The renaming files to following naming convention.
 Use of SOLID design principles.
-At least two(2) design patterns used.
+At least two design patterns used.
 
 ##  Use Cases  
  
