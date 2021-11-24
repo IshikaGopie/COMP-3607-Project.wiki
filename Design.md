@@ -17,9 +17,7 @@ As a general rule of thumb, the strategy design pattern defines a family of algo
 ```java
 public class PdfCollection implements FileCollectionInterface{
     /** 
-     * Returns all PDF files present within a directory.
-     * @param path The folder-path of the directory.
-     * @return {@link Collection}<{@link File}>: A collection of all PDF files.
+     * @param path The folder-path where the PDF files are located.
      */
     @Override
     public Collection<File> getFiles(String path) {
@@ -36,8 +34,7 @@ public class PdfCollection implements FileCollectionInterface{
 ```java
 public class CsvCollection implements FileCollectionInterface{
     /**
-     * @param path The folder-path of the directory.
-     * @return {@link Collection}<{@link File}>: A collection of all CSV files.
+     * @param path The folder-path where the CSV files are located.
      */
     @Override
     public Collection<File> getFiles(String path) {
@@ -46,6 +43,7 @@ public class CsvCollection implements FileCollectionInterface{
 	    Collection<File> csvFiles = FileUtils.listFiles(dir, extension, false);
         return csvFiles;
     }
+
 }
 ```
 
@@ -54,8 +52,7 @@ public class CsvCollection implements FileCollectionInterface{
 ```java
 public class ZipCollection implements FileCollectionInterface{
     /** 
-     * Returns all ZIP folders present within a directory.
-     * @param path The folder-path of the directory.
+     * @param path The folder-path where the ZIP files are located.
      * @return {@link Collection}<{@link File}>: A collection of all ZIP files.
      */
     @Override
@@ -64,7 +61,7 @@ public class ZipCollection implements FileCollectionInterface{
 		String[] extension = new String[] { "zip" };
 	    Collection<File> zipFiles = FileUtils.listFiles(dir, extension, false);
         return zipFiles;
-    }
+    } 
 }
 ```
 
@@ -75,8 +72,8 @@ Our supertype or strategy interface defines each of the operations our concrete 
 ```java
 public interface FileCollectionInterface{
     /**
-     * @param path The folder-path of the directory.
-     * @return {@link Collection}<{@link File}>: A collection of all files.
+     * @param path A folder-path.
+     * @return {@link Collection}<{@link File}>: A collection of all files requested.
      */
     public Collection<File> getFiles(String path);
 }
@@ -84,19 +81,19 @@ public interface FileCollectionInterface{
 
 The context class should therefore contain a field to enable referencing each one of the concrete strategies. The context class then executes this strategy, delegating the work to a linked strategy object instead of executing it on its own.
 
-**FileCollectionInterface.java**
+**FileGetter.java**
 
 ```java
 public class FileGetter implements FileGetterInterface{
     /**
-     * The file-collection to be created. See {@link csvCollection}, {@link pdfCollection} and {@link zipCollection}.
+     * The file-collection to be created. See {@link CsvCollection}, {@link PdfCollection} and {@link ZipCollection}.
      */
     private FileCollectionInterface fileCollectionStrategy;
 
     /**
      * @param fileCollectionStrategy See {@link #fileCollectionStrategy}.
      */
-    public fileGetter(fileCollectionInterface fileCollectionStrategy){
+    public FileGetter(FileCollectionInterface fileCollectionStrategy){
         this.fileCollectionStrategy = fileCollectionStrategy;
     } 
 
@@ -117,36 +114,8 @@ public class FileGetter implements FileGetterInterface{
      * Changes the 'fileCollectionStrategy' being requested.
      * @param fileCollectionStrategy See {@link #fileCollectionStrategy}.
      */
-    public void changeFileCollectionStrategy(fileCollectionInterface fileCollectionStrategy){
+    public void changeFileCollectionStrategy(FileCollectionInterface fileCollectionStrategy){
         this.fileCollectionStrategy = fileCollectionStrategy;
-    }
-}
-```
-
-In the above code snippet, the client can return a files of certain type by simple defining the 'fileCollectionStrategy' he/she wants to use via the '''FileGetter''' constructor. The client also has the ability to change the file type he/she wants retrieved by using the method '''changeFileCollectionStrategy'''.
-
-Therefore, the client has full control of he/she can receive.
-
-**FileFixer.java**
-
-```java
-public class FileFixer {
-    public static void main(String[] args) {
-
-        Collection<File> zipFiles;
-        fileGetterInterface fileGetter = new fileGetter(new zipCollection());
-        zipFiles = fileGetter.getFiles("filesToRename");
-
-
-        Collection<File> pdfFiles;
-        fileGetter.changeFileCollectionStrategy(new pdfCollection());
-        pdfFiles = fileGetter.getFiles("filesToRename");
-
-
-        Collection<File> csvFiles;
-        fileGetter.changeFileCollectionStrategy(new csvCollection());
-        csvFiles = fileGetter.getFiles("filesToRename");
-
     }
 }
 ```
@@ -164,19 +133,18 @@ The main purpose and advantage of the facade design pattern is to provide a simp
 ****FixingProcedureFacade.java****
 
 ```java
-
 public class FixingProcedureFacade implements FixingProcedureFacadeInterface{
 
-    private directoryHandlerInterface directoryHandler;
-    private zipCollectionHandlerInterface zipCollectionHandler;
-    private csvCollectionHandlerInterface csvCollectionHandler;
-    private csvHandlerInterface csvHandler;
-    private pdfHandlerInterface pdfHandler;
+    private DirectoryHandlerInterface directoryHandler;
+    private ZipCollectionHandlerInterface zipCollectionHandler;
+    private CsvCollectionHandlerInterface csvCollectionHandler;
+    private CsvHandlerInterface csvHandler;
+    private PdfHandlerInterface pdfHandler;
     /**
      * The List containing student information.
      */
-    private List<student> student_info;
-    private missingStudentsInterface missingStudents;
+    private List<Student> student_info;
+    private MissingStudentsInterface missingStudents;
     /**
      * The folder-path where renamed files should be placed.
      */
@@ -186,23 +154,22 @@ public class FixingProcedureFacade implements FixingProcedureFacadeInterface{
      * Initializes all class instances needed for the renaming of PDF files as well as the creation of a missing students text file.
      * @param directory See {@link #directory}.
      */
-    fixingProcedureFacade(String directory){
-        directoryHandler = new directoryHandler();
-        zipCollectionHandler = new zipCollectionHandler();
-        csvCollectionHandler = new csvCollectionHandler();
-        csvHandler = new csvHandler();
-        pdfHandler = new pdfHandler();
-        missingStudents = new missingStudents();
+    FixingProcedureFacade(String directory){
+        directoryHandler = new DirectoryHandler();
+        zipCollectionHandler = new ZipCollectionHandler();
+        csvCollectionHandler = new CsvCollectionHandler();
+        csvHandler = new CsvHandler();
+        pdfHandler = new PdfHandler();
+        missingStudents = new MissingStudents();
         
         this.directory = directory;
     }
-
 ```
 
 In the first code snippet, all classes useful to the file-fixing procedure are declared and then initialized by the constructor. The facade class encapsulates six other classes for use.
 
 ```java
-/** 
+    /** 
      * Loads and stores all CSV student information in a List.
      * @param csvPath The file-path of the CSV.
      */
@@ -211,22 +178,24 @@ In the first code snippet, all classes useful to the file-fixing procedure are d
         student_info = csvHandler.getStudentInfo();
     }
 
+    
     /** 
-     * Extracts files from ZIP folder. The collection parameter should only contain 1 ZIP folder. See {@link zipCollectionHandler}.
+     * Extracts files from ZIP folder. The collection parameter should only contain 1 ZIP folder. See {@link ZipCollectionHandler}.
      * @param zipFiles A collection of ZIP folders. 
      */
     public void extractFiles(Collection<File> zipFiles){
         String zipPath = zipCollectionHandler.zipCheck(zipFiles);
         if(zipPath != null){
-            File zipFile=new File(zipPath);
-            zipFolderInterface zipFolder=new zipFolder();
+            File zipFile = new File(zipPath);
+            ZipFolderInterface zipFolder = new ZipFolder();
             zipFolder.extractZip(zipFile);
         }
     }
     
+    
     /**
      * @param pdfFiles A collection of all PDF files to be renamed.
-     * @param csvFiles A collection of CSV files to be parsed. See {@link csvCollectionHandler#getLastModified(Collection<File> files)}.
+     * @param csvFiles A collection of CSV files to be parsed. See {@link CsvCollectionHandler#getLastModified(Collection<File> files)}.
      */
     public void renameAndMovePdfs(Collection<File> pdfFiles, Collection<File> csvFiles){
         directoryHandler.newDirectory(directory);
@@ -237,11 +206,13 @@ In the first code snippet, all classes useful to the file-fixing procedure are d
             pdfHandler.manipulatePdf(pdf, student_info, directory);
         }
     }
- 
+
+    
     public void storeMissingStudents(){
         missingStudents.addMissingStudents(student_info);
         missingStudents.storeMissingStudents();
     }
+}
 ```
 
 In our second code snippet, we utilize all six objects and their methods to produce three distinct methods for use by the client. The extractFiles method utilizes the 'zipCollectionHandler' and 'zipFolder' objects, as well as an external 'File' object. The 'renameAndMovePdfs' method utilizes the 'directoryHandler', 'csvCollectionHandler' and 'pdfHandler' objects, as well as the 'csvHandler' object from the private 'loadStudents' method. Lastly, the 'storeMissingStudents' method utilizes the 'missingStudents' object. This, by definition, is a facade. We’re simplifying the process of extracting, renaming PDF files and storing missing students to three methods instead of eight.
