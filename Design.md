@@ -1,9 +1,5 @@
 # Design
 
-## Javadoc
-
-The javadoc is located in the 'doc' folder in the project's repository.
-
 ## Class Diagram
 
 <a href="https://ibb.co/RpP2TF4"><img src="https://i.ibb.co/Lz6SdFh/filefixer-classdiagram.png" alt="filefixer-classdiagram" border="0"></a>
@@ -234,3 +230,7 @@ In our second code snippet, we utilize all six objects and their methods to prod
 <a href="https://ibb.co/vQvHVY1"><img src="https://i.ibb.co/X3kbj8X/facade-classdiagram.png" alt="facade-classdiagram" border="0"></a>
 
 ***
+
+## Javadoc
+
+The javadoc is located in the 'doc' folder in the project's repository.
