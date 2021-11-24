@@ -128,11 +128,11 @@ In the above snippet, the client decides to obtain all ZIP files within the dire
 
 The Strategy Design Pattern therefore provides flexibilty as it allows the clients to switch between different algorithms (strategies) at runtime using polymorphism. The source code is also cleaner as result, since the Strategy Design Pattern reduces conditional-infested code, as algorithms are separated into classes.
 
-***
-
 **Strategy Design Pattern located in Class Diagram:**
 
 <a href="https://ibb.co/HTRD6CD"><img src="https://i.ibb.co/gZQMNdM/strategy-classdiagram.png" alt="strategy-classdiagram" border="0"></a>
+
+***
 
 ### The Facade Design Pattern
 
@@ -228,3 +228,5 @@ In our second code snippet, we utilize all six objects and their methods to prod
 **Facade Design Pattern located in Class Diagram:**
 
 <a href="https://ibb.co/vQvHVY1"><img src="https://i.ibb.co/X3kbj8X/facade-classdiagram.png" alt="facade-classdiagram" border="0"></a>
+
+***
