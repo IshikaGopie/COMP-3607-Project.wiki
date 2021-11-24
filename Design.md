@@ -224,3 +224,7 @@ In the first code snippet, all classes useful to the file-fixing procedure are d
 ```
 
 In our second code snippet, we utilize all six objects and their methods to produce three distinct methods for use by the client. The extractFiles method utilizes the 'zipCollectionHandler' and 'zipFolder' objects, as well as an external 'File' object. The 'renameAndMovePdfs' method utilizes the 'directoryHandler', 'csvCollectionHandler' and 'pdfHandler' objects, as well as the 'csvHandler' object from the private 'loadStudents' method. Lastly, the 'storeMissingStudents' method utilizes the 'missingStudents' object. This, by definition, is a facade. We’re simplifying the process of extracting, renaming PDF files and storing missing students to three methods instead of eight.
+
+**Facade Design Pattern located in Class Diagram:**
+
+<a href="https://ibb.co/vQvHVY1"><img src="https://i.ibb.co/X3kbj8X/facade-classdiagram.png" alt="facade-classdiagram" border="0"></a>
